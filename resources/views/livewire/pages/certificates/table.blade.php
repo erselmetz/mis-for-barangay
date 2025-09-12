@@ -7,8 +7,12 @@
     <div class="flex space-x-4 border-b mb-4">
         @auth
             <button wire:click="$set('active_tab', 'form')" class="px-4 py-2 font-medium rounded-t-lg {{ $active_tab === 'form'? 'bg-blue-600 text-white': 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200' }}">
-                + Issue Certificate
+                + Certificate
             </button>
+            <button wire:click="$set('active_tab', 'issued_certificate')" class="px-4 py-2 font-medium rounded-t-lg {{ $active_tab === 'issued_certificate'? 'bg-blue-600 text-white': 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200' }}">
+                Issued Certificate
+            </button>
+            
         @endauth
         <!-- <button wire:click="$set('active_tab', 'list')" class="px-4 py-2 font-medium rounded-t-lg {{ $active_tab === 'list'? 'bg-blue-600 text-white': 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200' }}">
             Certificates
@@ -16,8 +20,8 @@
     </div>
 
     {{-- Certificates List --}}
-    @if ($active_tab === 'list')
-        <livewire:pages.certificates.list-certificates />
+    @if ($active_tab === 'issued_certificate')
+        <livewire:pages.certificates.issued-certificates />
     @endif
 
     {{-- Add / Issue Certificate Form --}}

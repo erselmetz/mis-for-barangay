@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('certificate_type');
             $table->string('purpose');
             $table->string('issued_by');
-            $table->date('issue_date');
+            $table->date('issued_date');
             $table->string('issued_expiration')->nullable();
             $table->timestamps();
         });

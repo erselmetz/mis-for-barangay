@@ -4,29 +4,40 @@ namespace App\Livewire\Pages\Certificates;
 
 use Livewire\Component;
 use App\Models\Resident;
-use App\Models\Officer;
+use App\Models\Certificate;
 
 class AddCertificates extends Component
 {
-    public $resident_id, $name, $position, $term_start, $term_end, $photo, $contact, $email;
-    public $address, $social_media, $bio, $status, $remarks, $slug;
+    public $resident; // for a selected resident in searching
     public $showForm = false;
     public $search_resident = '';
-    public $residents = [];
-    public $show_residents = false;
-    public $active_tab = '';
-    //
+    public $residents = []; // for searching 
+    public $show_residents = false; // show dropdown when searching
+    public $active_tab = ''; // tab
+    // form
     public $certificate_type;
     public $purpose;
     public $date_issued;
-    public function save()
+    public $issued_expiration;
+    public function saveIssuedCertificate()
     {
         $this->validate([
-            'resident_id' => 'required|exists:residents,id',
-            'position' => 'nullable|string',
+            'resident' => 'required',
+            'certificate_type' => 'required',
+            'purpose' => 'required',
+            'date_issued' => 'required|date'
         ]);
 
-        session()->flash('message', 'Officer added successfully ✅');
+        Certificate::create([
+            'issued_to' => $this->resident->id,
+            'certificate_type' => $this->certificate_type,
+            'purpose' => $this->purpose,
+            'issued_by' => auth()->id(),
+            'issued_date' => $this->date_issued,
+            'issued_expiration' => $this->issued_expiration
+        ]);
+
+        session()->flash('message', 'Certificate added successfully ✅');
 
         $this->resetExcept('showForm');
         $this->showForm = false;
@@ -51,7 +62,7 @@ class AddCertificates extends Component
     // When a resident is selected
     public function select_resident($id)
     {
-        $this->resident_id = $id;
+        $this->resident = Resident::findOrFail($id);
         $resident = Resident::find($id);
         $this->search_resident = $resident->first_name . ' ' . $resident->last_name;
 

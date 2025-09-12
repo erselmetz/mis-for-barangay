@@ -7,7 +7,7 @@
                     <th class="px-4 py-2">Name</th>
                     <th class="px-4 py-2">Address</th>
                     <th class="px-4 py-2">Contact</th>
-                    <th class="px-4 py-2">Actions</th>
+                    <th class="px-4 py-2"></th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 ">

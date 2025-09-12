@@ -12,7 +12,7 @@
                         <th class="px-4 py-2">Position</th>
                         <th class="px-4 py-2">Contact</th>
                         @auth
-                            <th class="px-4 py-2">Action</th>
+                            <th class="px-4 py-2"></th>
                         @endauth
                     </tr>
                 </thead>

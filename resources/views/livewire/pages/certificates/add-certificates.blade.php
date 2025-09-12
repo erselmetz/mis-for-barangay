@@ -4,8 +4,8 @@
         <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
             Issue New Certificate
         </h3>
-
-        <form wire:submit.prevent="save">
+        <x-session-message/>
+        <form wire:submit.prevent="saveIssuedCertificate">
             {{-- Resident Name --}}
             <div class="mb-4 relative">
                 <label class="block text-sm text-gray-600 dark:text-gray-300">Select Resident</label>
@@ -29,7 +29,7 @@
                     </div>
                 @endif
 
-                @error('resident_id') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
+                @error('resident') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
             </div>
 
             {{-- Certificate Type --}}
@@ -40,10 +40,10 @@
                 <select wire:model="certificate_type" id="certificate_type"
                     class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200">
                     <option value="">-- Select Certificate Type --</option>
-                    <option value="clearance">Barangay Clearance</option>
-                    <option value="residency">Certificate of Residency</option>
-                    <option value="indigency">Certificate of Indigency</option>
-                    <option value="good_moral">Certificate of Good Moral</option>
+                    <option value="Barangay Clearance">Barangay Clearance</option>
+                    <option value="Certificate of Residency">Certificate of Residency</option>
+                    <option value="Certificate of Indigency">Certificate of Indigency</option>
+                    <option value="Certificate of Good Moral">Certificate of Good Moral</option>
                 </select>
                 @error('certificate_type') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
             </div>
