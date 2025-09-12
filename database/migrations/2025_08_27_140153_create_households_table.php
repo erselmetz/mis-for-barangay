@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('households', function (Blueprint $table) {
             $table->id();
-            $table->string('household_no')->unique(); // Household identifier (like HH-001)
+            $table->unsignedBigInteger('household_no')->unique(); // Household identifier (like HH-001)
             $table->string('address'); // Full address
             $table->unsignedBigInteger('head_id')->nullable(); // Link to resident as head of household
             $table->integer('total_members')->default(0); // Count of residents

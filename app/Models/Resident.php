@@ -32,14 +32,6 @@ class Resident extends Model
     {
         return Carbon::parse($this->birthdate)->age;
     }
-    public function household()
-    {
-        return $this->belongsTo(Household::class, 'household_id');
-    }
-    public function family()
-    {
-        return $this->belongsTo(Family::class);
-    }
     public function officers()
     {
         return $this->hasMany(Officer::class, 'resident_id','id');

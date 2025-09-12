@@ -12,7 +12,6 @@ return new class extends Migration {
     {
         Schema::table('residents', function (Blueprint $table) {
             $table->unsignedBigInteger('household_no')->nullable()->after('id');
-            $table->foreign('household_no')->references('id')->on('households')->onDelete('set null');
         });
     }
 

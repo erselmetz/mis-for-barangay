@@ -25,20 +25,12 @@ class AddOfficers extends Component
 
         Officer::create([
             'resident_id' => $this->resident_id,
-            'name' => $this->name,
             'position' => $this->position,
             'term_start' => $this->term_start,
             'term_end' => $this->term_end,
-            'photo' => $this->photo,
-            'contact' => $this->contact,
-            'email' => $this->email,
-            'address' => $this->address,
-            'social_media' => $this->social_media,
-            'bio' => $this->bio,
             'status' => $this->status,
             'remarks' => $this->remarks,
-            'slug' => $this->slug,
-            'created_by' => 'system',
+            'created_by' => auth()->id(),
         ]);
 
         session()->flash('message', 'Officer added successfully ✅');

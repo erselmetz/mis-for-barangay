@@ -27,7 +27,7 @@ class UserFactory extends Factory
             'name' => 'Ersel Magbanua',
             'email' => 'magbanuaersel@gmail.com',
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('redzonepassword'),
+            'password' => static::$password ??= Hash::make('redzone'),
             'remember_token' => Str::random(10),
         ];
     }

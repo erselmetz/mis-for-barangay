@@ -12,6 +12,6 @@ class HouseholdSeeder extends Seeder
      */
     public function run(): void
     {
-        Household::factory()->create();
+        Household::factory()->count(30)->create();
     }
 }

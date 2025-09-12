@@ -9,7 +9,7 @@ class ResidentFactory extends Factory
     public function definition(): array
     {
         return [
-            'household_no'     => Household::factory(),
+            'household_no'     => Household::inRandomOrder()->value('household_no'),
             'first_name'       => $this->faker->firstName,
             'last_name'        => $this->faker->lastName,
             'middle_name'      => $this->faker->lastName, // or initials

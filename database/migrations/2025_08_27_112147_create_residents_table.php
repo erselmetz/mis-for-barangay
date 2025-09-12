@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->string('middle_name')->nullable();
-            $table->string('full_name')->virtualAs("CONCAT(first_name, ' ', IFNULL(middle_name, ''), ' ', last_name)");
             $table->string('gender')->nullable();
             $table->string('birthdate')->nullable();
             $table->string('civil_status')->nullable();

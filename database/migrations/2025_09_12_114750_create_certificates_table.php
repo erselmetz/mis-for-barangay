@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('certificates', function (Blueprint $table) {
             $table->id();
+            $table->string('issued_to');
+            $table->string('certificate_type');
+            $table->string('purpose');
+            $table->string('issued_by');
+            $table->date('issue_date');
+            $table->string('issued_expiration')->nullable();
             $table->timestamps();
         });
     }

@@ -11,15 +11,11 @@ class Household extends Model
     //
     public function residents()
     {
-        return $this->hasMany(Resident::class, 'household_no');
+        return $this->hasMany(Resident::class, 'household_no','household_no');
     }
     public function head()
     {
-        return $this->belongsTo(Resident::class, 'head_id');
-    }
-    public function families()
-    {
-        return $this->hasMany(Family::class, 'household_no');
+        return $this->belongsTo(Resident::class, 'id','head_id');
     }
     
 }
