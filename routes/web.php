@@ -24,4 +24,8 @@ Route::view('profile', 'profile')
     ->middleware(['auth','verified'])
     ->name('profile');
 
+Route::middleware('auth')->group(function(){
+    Route::view('manage-team','livewire.team.manage')->name('manageteam');
+});
+
 require __DIR__.'/auth.php';
